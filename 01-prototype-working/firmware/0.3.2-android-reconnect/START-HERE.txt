@@ -1,0 +1,35 @@
+FRANKS 2.0 | 0.3.2 ANDROID RECONNECT TEST (APP-ONLY UPDATE)
+
+For the ESP32 already running Franks 0.2 Bench, 0.3 Fixed Mode, or 0.3.1
+Auto-KISS. Same wiring and Bluetooth name (Franks-710-Classic). No Atlas
+changes. This writes only the app partition, leaving saved pairing
+information intact. It cannot repair an already damaged pairing.
+
+1. Extract this ZIP. Open PowerShell in the folder with the .bin files.
+2. With Franks on COM29 (adjust if the port changed), run:
+
+py -m esptool --chip esp32 --port COM29 --baud 115200 write_flash 0x10000 .\Franks_032_Android_Reconnect_APP_ONLY.bin
+
+3. Wait for "Hash of data verified." Connect normally in Atlas.
+4. Leave Franks and the 710 powered. Walk out of range, let Atlas show
+   the drop, then return. Give Atlas up to 30 seconds to retry.
+   Pass = reconnect and APRS ACK with no unpairing or terminal commands.
+
+If a quick reconnect works, Franks leaves it alone. If a previously open
+Classic link stays down for 2.5 seconds, or two sessions overlap, Franks
+restarts its own ESP32 to clear the stale socket and queues. It doesn't
+restart the 710, remove the saved pairing or generate RF packets.
+Wiring, transmit arm and radio-power-up Auto-KISS behavior are unchanged.
+
+ROLLBACK (example: back to the prior 0.3.1 release, without deleting pairing):
+py -m esptool --chip esp32 --port COM29 --baud 115200 write_flash 0x10000 .\Rollback_0.3.1_APP_ONLY.bin
+
+Use Rollback_0.3_APP_ONLY.bin for the fixed-mode firmware or
+Rollback_0.2_APP_ONLY.bin for 0.2 Bench (the old jumper behavior returns).
+
+HOST VALIDATION: quick reconnect, long drop, overlapping sessions, no
+reset on idle boot, and timing wrap all passed. The previous Auto-KISS
+and ring/boot tests passed. Every ESP32 app image passed checksum/hash
+verification, and the supported builds use the same partition layout.
+Neither reconnect behavior nor the cause of the original socket failure
+is confirmed in the field yet.

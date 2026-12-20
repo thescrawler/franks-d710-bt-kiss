@@ -1,0 +1,41 @@
+FRANKS 2.0 | 0.3 FIXED-MODE BENCH FIRMWARE
+ESP32-D0WD-V3 + 4-pin HW-044, three-wire UART / RS-232
+
+ANDROID: Flash Franks_03_Android_3wire.bin. It boots as Franks-710-Classic.
+IPHONE:  Flash Franks_03_iPhone_3wire.bin. It boots as Franks-710 over BLE.
+
+Both start in their selected mode on every power-up with GPIO32 and GPIO33
+left open. No boot jumper to move. The existing grounded GPIO27 lead
+can stay there for two-way operation; opening it gives receive-only.
+The firmware does not send a packet or radio command by itself.
+
+WINDOWS FLASH (from the extracted folder with the ESP32 on COM29):
+py -m esptool --chip esp32 --port COM29 --baud 115200 write_flash 0x0 .\Franks_03_Android_3wire.bin
+
+For the iPhone image substitute its filename. Use the actual COM port if
+Windows assigns a new one. Look for “Hash of data verified” before testing.
+This is a full flash image and may clear old Bluetooth bonds. If Android
+tries the previous bond and fails, forget Franks-710-Classic and pair it
+again once. Connect Android via Bluetooth Classic, not the BLE profile.
+On iPhone, select Franks-710 from inside the compatible BLE TNC app.
+
+KEEP THE EXISTING WIRING
+- GPIO17/TX2 to TXD, GPIO16/RX2 to RXD on the tested HW-044 specimen.
+- HW-044 VCC to 3V3 and GND to GND. UART is 9600 8N1.
+- Kenwood cable and crossed adapter stay in place. The metered combination
+  carries Kenwood COM 1 (RTS) to HW-044 DB9 7 and COM 2 (CTS) to DB9 8.
+  Bridge DB9 7–8 once; that is the fixed flow-control loop, not a boot jumper.
+- This does not change Kenwood TNC mode or automatically switch it to KISS.
+  Use the existing application TNC initialization for a radio at its ASCII
+  prompt. A terminal Bluetooth connection alone does not prove radio I/O.
+
+BENCH CHECK
+1. Power-cycle Franks and connect in the app with GPIO32 and GPIO33 open.
+2. Disconnect and reconnect; power-cycle again and confirm the same name.
+3. Confirm both directions through the 710GA before calling it field-ready.
+   The BLE variant has no access control. Enable transmit only during a
+   supervised test until authentication and app compatibility are verified.
+
+OPTIONAL DIAGNOSTICS: GPIO32 low at reset selects USB setup. GPIO33 low at
+reset flips the Bluetooth mode for that boot only. Neither is part of the
+normal startup. No change to the firmware's original arm-pin behavior.

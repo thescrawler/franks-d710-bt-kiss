@@ -1,0 +1,19 @@
+# Build output
+build/
+*.elf
+*.map
+.pio/
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backups and secrets — never commit
+*_backup.bin
+*.key
+*.pem
+.env

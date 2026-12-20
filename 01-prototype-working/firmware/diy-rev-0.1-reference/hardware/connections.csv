@@ -1,0 +1,15 @@
+Signal,Source,Via,Destination,Population
+USB VBUS,USB-C VBUS,Input protection and 3.3V regulator,ESP32 and MAX3232E supplies,Always
+CC1,USB-C CC1,5.1k pulldown,GND,Custom PCB only
+CC2,USB-C CC2,Separate 5.1k pulldown,GND,Custom PCB only
+Radio receive,GPIO17 UART2 TX,MAX3232E DIN1 pin 11 to DOUT1 pin 14,Kenwood COM pin 5 RXD,Always
+Radio transmit,Kenwood COM pin 3 TXD,MAX3232E RIN1 pin 13 to ROUT1 pin 12,GPIO16 UART2 RX,Always
+Signal ground,Kenwood COM pin 4,Direct ground,MAX3232E pin 15 and ESP32 GND,Always
+Radio requests send,Kenwood COM pin 1 RTS,MAX3232E RIN2 pin 8 to ROUT2 pin 9,GPIO26 UART2 CTS,Optional full flow control
+Adapter ready to receive,GPIO25 UART2 RTS,MAX3232E DIN2 pin 10 to DOUT2 pin 7,Kenwood COM pin 2 CTS,Optional full flow control
+Pair request,GPIO27,Normally-open switch,GND,Always
+Charge pump C1,MAX3232E pin 1,0.1uF,MAX3232E pin 3,Custom PCB 3.3V
+Charge pump C2,MAX3232E pin 4,0.1uF,MAX3232E pin 5,Custom PCB 3.3V
+Charge pump V+,MAX3232E pin 2,0.1uF,GND,Custom PCB 3.3V
+Charge pump V-,MAX3232E pin 6,0.1uF,GND,Custom PCB 3.3V
+Supply bypass,MAX3232E pin 16,0.1uF,GND,Custom PCB 3.3V

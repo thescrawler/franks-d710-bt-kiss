@@ -1,0 +1,15 @@
+Reproduction toolchain: Arduino CLI and Arduino-ESP32 2.0.15.
+Select original ESP32 Dev Module, 4 MB, DIO, flash 40 MHz and Minimal SPIFFS.
+No extra Arduino libraries beyond Espressif's platform are required.
+
+arduino-cli compile --fqbn esp32:esp32:esp32:FlashSize=4M,PartitionScheme=min_spiffs,FlashFreq=40,FlashMode=dio --output-dir build FranksDual
+
+For the wired RTS/CTS image add:
+--build-property compiler.cpp.extra_flags=-DFRANKS_HW_FLOW=1
+
+Use esptool 4.5.1:
+esptool --chip esp32 merge_bin --flash_mode dio --flash_freq 40m --flash_size 4MB -o Franks_Dual.bin 0x1000 build/FranksDual.ino.bootloader.bin 0x8000 build/FranksDual.ino.partitions.bin 0xe000 <Arduino ESP32 2.0.15 tools/partitions/boot_app0.bin> 0x10000 build/FranksDual.ino.bin
+
+Queue test:
+g++ -std=c++17 -Wall -Wextra -Werror tests/ring.cpp -o ring-test
+./ring-test

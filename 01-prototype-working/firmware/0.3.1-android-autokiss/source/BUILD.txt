@@ -1,0 +1,17 @@
+Toolchain: Arduino CLI, Arduino-ESP32 2.0.15, esptool 4.5.1.
+Target: original ESP32, 4 MB, DIO 40 MHz, Minimal SPIFFS.
+
+Build from this directory:
+arduino-cli compile --fqbn esp32:esp32:esp32:FlashSize=4M,PartitionScheme=min_spiffs,FlashFreq=40,FlashMode=dio --build-property compiler.cpp.extra_flags=-DFRANKS_DEFAULT_CLASSIC=1 --output-dir build FranksDual
+
+Use FRANKS_DEFAULT_CLASSIC=0 for the iPhone default. Leave FRANKS_HW_FLOW at
+0 for the three-wire converter. Use esptool merge_bin with bootloader at
+0x1000, partitions at 0x8000, platform boot_app0.bin at 0xe000 and
+FranksDual.ino.bin at 0x10000; specify dio, 40m, 4MB. The merged image is
+written at 0x0.
+
+Host checks from the package root:
+g++ -std=c++11 -Wall -Wextra -Werror tests/boot.cpp -o boot-test && ./boot-test
+g++ -std=c++17 -Wall -Wextra -Werror source/ring.cpp -o ring-test && ./ring-test
+Auto-KISS regression from the package root:
+g++ -std=c++11 -Wall -Wextra -Werror tests/auto_kiss.cpp -o auto-kiss-test && ./auto-kiss-test

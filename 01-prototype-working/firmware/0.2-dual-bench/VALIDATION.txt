@@ -1,0 +1,6 @@
+PASS: Both Arduino-ESP32 original ESP32 builds fit the 1,966,080-byte app partition.
+PASS: Host ring test (binary data, wraparound, overflow does not partially enqueue, reset).
+PASS: Both ESP application checksums and validation hashes verified with esptool.
+PASS: Merged segment bytes checked at 0x1000, 0x8000, 0xE000 and 0x10000; distinct 3/5-wire images.
+PASS: Standard BLE KISS UUID and Classic device name located in both merged images.
+NOT CHECKED: Running on the physical board, device discovery, on-radio data, RF, or actual wired flow control.

@@ -1,0 +1,2 @@
+9656ccf800c6448c05ebee6165b6525bd6f43e5c149d9e90fb42759ab1bbf0de  Franks_03_Android_3wire.bin
+a5a6785f8e2f953a191b37da9e5b70194c1d6730b0cd7e7ea25facbcd8fa5450  Franks_03_iPhone_3wire.bin

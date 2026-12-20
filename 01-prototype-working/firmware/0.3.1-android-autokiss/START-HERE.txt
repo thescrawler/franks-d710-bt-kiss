@@ -1,0 +1,31 @@
+FRANKS 2.0 | 0.3.1 AUTO-KISS TEST | ANDROID CLASSIC
+For the TM-D710GA, ESP32-D0WD-V3 and 4-pin HW-044. Same wiring, crossed
+adapter, DB9 7–8 loop and grounded GPIO27 as the working setup.
+Bluetooth name: Franks-710-Classic. No change to Atlas.
+
+FLASH FROM THE EXTRACTED FOLDER (COM29; use the new port if Windows changes it):
+py -m esptool --chip esp32 --port COM29 --baud 115200 write_flash 0x0 .\Franks_031_Android_AutoKISS_3wire.bin
+
+Wait for "Hash of data verified." In Atlas use the existing Bluetooth Classic
+connection. If Android's saved pairing no longer connects after flashing,
+forget Franks-710-Classic and pair once again.
+
+FIRST TEST: LEAVE FRANKS POWERED, POWER-CYCLE ONLY THE 710GA
+Keep the radio in PACKET12. Give it a few seconds, then send the same APRS
+test you used before. Pass = the ACK comes back with no terminal commands.
+After that, test a normal cold start with both devices off. If simultaneous
+power-up misses the radio's startup text, report that separately; the fix
+listens for the Kenwood startup banner rather than sending blind commands.
+
+The bridge waits for the Kenwood modem banner and its quiet cmd: prompt,
+paces commands at 20 ms per character, verifies KISS ON, then sends
+RESTART. If already in KISS, it doesn't send modem commands. No automatic
+RF packets are generated. Unarmed GPIO27 still prevents output to the radio.
+This build has not yet been tried on the physical 710GA.
+
+ROLLBACK (the earlier Android 0.3 image, byte-identical):
+py -m esptool --chip esp32 --port COM29 --baud 115200 write_flash 0x0 .\Franks_03_Android_3wire_ROLLBACK.bin
+
+Host simulation passed radio-only reboot, ready KISS traffic, noise,
+disabled output, timeout, write backpressure and timing. The ESP32 image
+compiled and its checksum, hash and flash offsets were verified.

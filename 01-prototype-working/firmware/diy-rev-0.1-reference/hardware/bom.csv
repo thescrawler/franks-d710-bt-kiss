@@ -1,0 +1,10 @@
+Ref,Part or specification,Qty,Notes
+U1,ESP32-WROOM-32E module or original ESP32-WROOM-32E dev board,1,Dev board with onboard USB power for reference build; no C3 or S3
+U2,TI MAX3232ECDR or breakout using genuine equivalent at 3.3V,1,Get all signals on a breakout if testing hardware flow control
+C1-C5,100nF X7R 16V ceramic,5,MAX3232E reference circuit at 3.3V; breakout already includes these
+J1,Mini-DIN-8 male pigtail with five individually verifiable conductors,1,Panel COM only; do not buy a 6-pin DATA cable or assume colors
+J2,USB-C 5V sink with separate CC pulldowns,1,Use existing USB on dev board; optional ESD-protected custom-board footprint
+RCC1 RCC2,5.1k 1 percent,2,One independent resistor each on CC1 and CC2; custom board only
+SW1,Normally open momentary switch,1,GPIO27 to GND
+PS1,Protected 5V USB adapter or USB source,1,Do not connect vehicle battery directly
+ENCL1,Nonconductive enclosure with cable clamp,1,Keep antenna region clear; do not claim automotive qualification

@@ -1,0 +1,10 @@
+Signal,ESP32 side,Transceiver pin or direction,Kenwood COM (head only),Configuration
+Host TX,GPIO17,MAX3232E DIN1 #11 -> DOUT1 #14,5 RXD,3 and 5 wire
+Host RX,GPIO16,MAX3232E ROUT1 #12 <- RIN1 #13,3 TXD,3 and 5 wire
+Ground,GND,MAX3232E GND #15,4 GND,3 and 5 wire
+Transceiver power,3V3,MAX3232E VCC #16,No connection,3 and 5 wire
+Host CTS,GPIO26,MAX3232E ROUT2 #9 <- RIN2 #8,1 RTS,5 wire only
+Host RTS,GPIO25,MAX3232E DIN2 #10 -> DOUT2 #7,2 CTS,5 wire only
+Boot select,GPIO33,GND=Classic / open=BLE,No connection,Optional switch
+USB setup,GPIO32,GND at reset overrides phone modes,No connection,Optional switch or jumper
+TX arm,GPIO27,GND=armed / open=blocked,No connection,Switch for supervised operation
